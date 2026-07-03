@@ -13,6 +13,11 @@ with lib;
       xwayland.enable = true;
       portalPackage = pkgs.xdg-desktop-portal;
     };
+    environment.systemPackages = with pkgs; [
+      hyprlock
+      hyprpaper
+      hyprpicker
+    ];
   };
 }
 

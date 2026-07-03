@@ -5,10 +5,15 @@ hasTmux = config.myHome.shells.tmux.enable;
 useTmux = if hasTmux then ''
   if not status is-login
     if not set -q TMUX
-        set -g TMUX tmux new-session -d -s base
-        eval $TMUX
-        exec tmux  attach-session -d -t base
-    end   
+        # Kill any stale tmux server whose socket is dead
+        tmux list-sessions &>/dev/null; or tmux kill-server &>/dev/null
+        # Attach to existing session or create a new one
+        if tmux has-session -t base &>/dev/null
+            exec tmux attach-session -d -t base
+        else
+            exec tmux new-session -s base
+        end
+    end
   end
 '' else "";
 manualDirenv = if config.myHome.shells.manualDirenv then ''

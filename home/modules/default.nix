@@ -6,6 +6,10 @@ with lib;
   imports = [ ./desktop ./dev_tools ./shells ]; 
   # Home manager user settings
   home = {
+    sessionPath = [
+      "$HOME/.cargo/bin"
+      "$HOME/.npm-global/bin"
+    ];
     username = "${user}";
     homeDirectory = "/home/${user}";
     stateVersion = "${stateVersion}";
@@ -16,7 +20,7 @@ with lib;
     allowUnfreePredicate = _: true;
   };
   programs.chromium = {
-    enable = true;
+    enable = false;
     package = pkgs.brave;
     commandLineArgs = [
       "--ozone-platform=wayland"
