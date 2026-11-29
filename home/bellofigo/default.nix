@@ -2,7 +2,7 @@
 
 let
   modules = import ../modules;
-  bbport = (builtins.getFlake "path:/home/enrico.panetta@canonical.com/workspace/bloodborne_pc").packages.${pkgs.system}.bbport;
+  #bbport = (builtins.getFlake "path:/home/enrico.panetta@canonical.com/workspace/bloodborne_pc").packages.${pkgs.system}.bbport;
 in {
   imports = [ modules ];
   config = {
@@ -45,7 +45,7 @@ in {
     home.packages = with pkgs; [
       obsidian
       openai-whisper
-      bbport
+      #bbport
     ];
   };
 }
