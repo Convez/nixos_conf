@@ -49,6 +49,12 @@
               pkgs = stable;
             };
 
+            lenin = helper.mkOs {
+              hostname = "lenin";
+              inherit stable system stateVersion;
+              pkgs = stable;
+            };
+
             wsl = helper.mkOs {
               hostname = "wsl";
               inherit stable system stateVersion;
