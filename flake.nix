@@ -82,6 +82,14 @@
                 ./home/latitude
               ];
             };
+            "convez@lenin" = home-manager.lib.homeManagerConfiguration {
+              pkgs = unstable;
+              extraSpecialArgs = { user = "convez"; inherit system stateVersion; };
+              modules = [
+                plasma-manager.homeModules.plasma-manager
+                ./home/lenin
+              ];
+            };
             "convez@wsl" = home-manager.lib.homeManagerConfiguration {
               pkgs = unstable;
               extraSpecialArgs = { user = "convez"; inherit stable system stateVersion; };

@@ -9,6 +9,11 @@ in {
     myHome = {
       gui = {
         hyprland.enable = true;
+        hyprland.nonNixos = true;  # Ubuntu: /usr/bin kitty+hyprpaper, full PATH
+        hyprland.extraConfig = ''
+          # Work laptop only (Mattermost is installed outside Nix)
+          exec-once = [workspace 3 silent] mattermost-desktop
+        '';
       };
       git = {
         userName = "convez";
